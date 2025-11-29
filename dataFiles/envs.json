@@ -1,0 +1,22 @@
+{
+    "dev": {
+        "apiURL": "https://jsonplaceholder.typicode.com",
+        "webURL": "https://the-internet.herokuapp.com",
+        "description": "Development environment"
+    },
+    "qa": {
+        "apiURL": "https://jsonplaceholder.typicode.com",
+        "webURL": "https://the-internet.herokuapp.com",
+        "description": "QA Testing environment"
+    },
+    "staging": {
+        "apiURL": "https://jsonplaceholder.typicode.com",
+        "webURL": "https://the-internet.herokuapp.com",
+        "description": "Staging/Pre-production environment"
+    },
+    "prod": {
+        "apiURL": "https://jsonplaceholder.typicode.com",
+        "webURL": "https://the-internet.herokuapp.com",
+        "description": "Production environment"
+    }
+}

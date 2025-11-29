@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="SeleniumTestSuite" verbose="2" preserve-order="true" configfailurepolicy="continue">
+    <!-- Global parameters -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="environment" value="qa"/>
+    
+    <!-- TestNG Listeners for Enhanced Reporting -->
+    <listeners>
+        <listener class-name="org.testng.reporters.EmailableReporter2"/>
+        <listener class-name="com.automation.listeners.ScreenshotTestListener"/>
+    </listeners>
+    
+    <!-- Login Tests -->
+    <test name="LoginTests">
+        <classes>
+            <class name="com.automation.tests.LoginPageTest"/>
+        </classes>
+    </test>
+    
+    <!-- Floating Menu Tests -->
+    <test name="FloatingMenuTests">
+        <classes>
+            <class name="com.automation.tests.FloatingMenuTest"/>
+        </classes>
+    </test>
+    
+    <!-- Failure Screenshot Demo -->
+    <test name="FailureScreenshotDemo">
+        <classes>
+            <class name="com.automation.tests.FailureScreenshotDemoTest"/>
+        </classes>
+    </test>
+</suite>

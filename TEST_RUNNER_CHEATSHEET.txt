@@ -1,0 +1,379 @@
+===============================================================================
+                    SELENIUM TEST SUITE - RUNNER CHEATSHEET
+===============================================================================
+
+📁 PROJECT LOCATION: C:\Users\hdmai\Documents\GitHub\sel2
+
+===============================================================================
+🚀 BASIC TEST EXECUTION COMMANDS
+===============================================================================
+
+# Run all tests with Chrome (default browser)
+mvn test
+
+# Run tests with specific browser
+mvn test -Dbrowser="chrome"
+mvn test -Dbrowser="firefox"
+
+# Clean build and run tests
+mvn clean test
+
+# Run tests with specific environment
+mvn test -Denvironment="dev"
+mvn test -Denvironment="qa"
+
+# Run tests in headless mode (no browser window)
+mvn test -Dheadless="true"
+mvn test -Dbrowser="chrome" -Dheadless="true"
+
+# Run tests with browser window visible (default)
+mvn test -Dheadless="false"
+mvn test -Dbrowser="firefox" -Dheadless="false"
+
+===============================================================================
+🧹 CLEAN & RESET COMMANDS
+===============================================================================
+
+# Clean all generated files (including reports)
+mvn clean
+
+# Clean and rebuild everything
+mvn clean compile
+
+# Clean reports only (manually)
+rm -rf target/surefire-reports/
+
+# Clean reports (Windows specific)
+rmdir /s /q target\surefire-reports
+
+# Clean and run fresh tests
+mvn clean test
+
+# Clean, compile, and run tests
+mvn clean compile test
+
+# Force clean all Maven artifacts
+mvn clean dependency:purge-local-repository
+
+===============================================================================
+🔧 BUILD & COMPILATION COMMANDS
+===============================================================================
+
+# Clean the project
+mvn clean
+
+# Compile main source code only
+mvn compile
+
+# Compile test source code
+mvn test-compile
+
+# Clean and compile everything
+mvn clean compile
+
+# Verify project dependencies
+mvn dependency:tree
+
+# Download dependencies
+mvn dependency:resolve
+
+===============================================================================
+🎯 SPECIFIC TEST EXECUTION
+===============================================================================
+
+# Run specific test class
+mvn test -Dtest=LoginPageTest
+
+# Run specific test method
+mvn test -Dtest=LoginPageTest#testValidLogin
+
+# Run tests from specific package
+mvn test -Dtest=com.automation.tests.*
+
+# Run tests using TestNG XML file
+mvn test -DsuiteXmlFile=testng.xml
+
+ mvn clean test -Dtest=FloatingMenuTest#testTextValid -Dbrowser="chrome" -Denvironment="qa" -Dheadless="true"
+start target/surefire-reports/index.html
+===============================================================================
+🌐 BROWSER-SPECIFIC COMMANDS
+===============================================================================
+
+# Chrome Browser Tests
+mvn test -Dbrowser="chrome"
+mvn clean test -Dbrowser="chrome"
+
+# Firefox Browser Tests  
+mvn test -Dbrowser="firefox"
+mvn clean test -Dbrowser="firefox"
+
+# Edge Browser Tests (if configured)
+mvn test -Dbrowser="edge"
+
+# Headless Mode Tests (no browser window)
+mvn test -Dbrowser="chrome" -Dheadless="true"
+mvn test -Dbrowser="firefox" -Dheadless="true"
+mvn test -Dbrowser="edge" -Dheadless="true"
+
+# Visible Mode Tests (with browser window - default)
+mvn test -Dbrowser="chrome" -Dheadless="false"
+mvn test -Dbrowser="firefox" -Dheadless="false"
+
+===============================================================================
+📊 REPORTING & DEBUGGING WITH CONSOLE OUTPUT
+===============================================================================
+
+# Run with console output captured in reports
+mvn test -Dbrowser="chrome"
+
+# Run in verbose mode with detailed output
+mvn test -X -Dbrowser="chrome"
+
+# Run test then view main report (step by step)
+mvn test -Dtest=FloatingMenuTest#testTextValid
+start target/surefire-reports/index.html
+
+# Run test then view detailed report (step by step)
+mvn test -Dtest=FloatingMenuTest#testTextValid  
+start "target/surefire-reports/Surefire suite/Surefire test.html"
+
+# Run test then view emailable report (step by step)
+mvn test -Dtest=FloatingMenuTest#testTextValid
+start target/surefire-reports/emailable-report.html
+
+# Alternative: Run test with browser then open report manually
+mvn test -Dtest=FloatingMenuTest#testTextValid -Dbrowser="chrome"
+
+# Run with debug information
+mvn test -Dmaven.test.failure.ignore=true
+
+# Generate test reports only
+mvn surefire-report:report
+
+# Skip tests (compile only)
+mvn compile -DskipTests
+
+# Run tests in parallel (if configured)
+mvn test -Dparallel=methods
+
+===============================================================================
+📄 REPORT LOCATIONS WITH CONSOLE OUTPUT
+===============================================================================
+
+📊 Main Reports:
+   - target/surefire-reports/index.html           → Main HTML report
+   - target/surefire-reports/emailable-report.html → Email-friendly report
+   
+📋 Detailed Suite Reports:
+   - target/surefire-reports/Surefire suite/Surefire test.html → Detailed test results
+   - target/surefire-reports/old/index.html → Previous test runs (if any)
+   
+📝 Console Output Files:
+   - Console output is embedded in HTML reports
+   - Verbose output in terminal during test execution
+
+===============================================================================
+⚙️ CONFIGURATION FILES & LOCATIONS
+===============================================================================
+
+📋 Test Configuration:
+   - testng.xml                     → Test suite configuration
+   - dataFiles/browser-config.json → Browser timeout settings
+   - dataFiles/envs.json           → Environment URLs
+   - pom.xml                       → Maven dependencies
+
+📁 Source Code Locations:
+   - src/test/java/com/automation/tests/     → Test classes
+   - src/test/java/com/automation/pages/     → Page Object classes
+   - src/test/java/com/automation/base/      → Base test utilities
+   - src/main/java/com/automation/config/    → Configuration utilities
+
+===============================================================================
+🐛 TROUBLESHOOTING COMMANDS
+===============================================================================
+
+# Check Java version
+java -version
+
+# Check Maven version
+mvn -version
+
+# Validate project structure
+mvn validate
+
+# Clean and reinstall dependencies
+mvn clean dependency:purge-local-repository
+mvn clean install
+
+# Force update dependencies
+mvn clean compile -U
+
+# Check for compilation errors
+mvn clean compile test-compile
+
+===============================================================================
+📝 TEST DATA & CONFIGURATION
+===============================================================================
+
+🔧 Browser Configuration (dataFiles/browser-config.json):
+{
+  "chrome": {
+    "explicitWait": 30,
+    "implicitWait": 10,
+    "pageLoadTimeout": 50,
+    "testMethodTimeout": 300000
+  },
+  "firefox": {
+    "explicitWait": 35,
+    "implicitWait": 12,
+    "pageLoadTimeout": 60,
+    "testMethodTimeout": 350000
+  }
+}
+
+🌐 Environment URLs (dataFiles/envs.json):
+{
+  "dev": {
+    "url": "https://the-internet.herokuapp.com"
+  },
+  "staging": {
+    "url": "https://staging.example.com"
+  }
+}
+
+===============================================================================
+🏃‍♂️ QUICK START SCRIPTS
+===============================================================================
+
+# Windows Batch Script (.bat) - Headless Mode
+@echo off
+echo Running Selenium Tests with Chrome in Headless Mode...
+cd /d "C:\Users\hdmai\Documents\GitHub\sel2"
+mvn clean test -Dbrowser="chrome" -Dheadless="true"
+pause
+
+# Windows Batch Script (.bat) - Visible Mode
+@echo off
+echo Running Selenium Tests with Chrome (Visible)...
+cd /d "C:\Users\hdmai\Documents\GitHub\sel2"
+mvn clean test -Dbrowser="chrome" -Dheadless="false"
+pause
+
+# PowerShell Script (.ps1) - Headless Mode
+Set-Location "C:\Users\hdmai\Documents\GitHub\sel2"
+Write-Host "Running Selenium Tests in Headless Mode..." -ForegroundColor Green
+mvn clean test -Dbrowser="chrome" -Dheadless="true"
+
+# PowerShell Script (.ps1) - Visible Mode
+Set-Location "C:\Users\hdmai\Documents\GitHub\sel2"
+Write-Host "Running Selenium Tests with Visible Browser..." -ForegroundColor Green
+mvn clean test -Dbrowser="chrome" -Dheadless="false"
+
+# Bash Script (.sh) - Headless Mode
+#!/bin/bash
+cd "C:/Users/hdmai/Documents/GitHub/sel2"
+echo "Running Selenium Tests with Chrome in Headless Mode..."
+mvn clean test -Dbrowser="chrome" -Dheadless="true"
+
+# Bash Script (.sh) - Visible Mode
+#!/bin/bash
+cd "C:/Users/hdmai/Documents/GitHub/sel2"
+echo "Running Selenium Tests with Chrome (Visible)..."
+mvn clean test -Dbrowser="chrome" -Dheadless="false"
+
+===============================================================================
+📈 COMMON TEST SCENARIOS
+===============================================================================
+
+# Full regression test suite
+mvn clean test -Dbrowser="chrome" -Denvironment="dev"
+
+# Full regression test suite (headless)
+mvn clean test -Dbrowser="chrome" -Denvironment="dev" -Dheadless="true"
+
+# Smoke tests (if tagged)
+mvn test -Dgroups="smoke"
+
+# Smoke tests in headless mode
+mvn test -Dgroups="smoke" -Dheadless="true"
+
+# Login functionality tests
+mvn test -Dtest=LoginPageTest
+
+# Login tests in headless mode
+mvn test -Dtest=LoginPageTest -Dheadless="true"
+
+# Cross-browser testing
+mvn test -Dbrowser="chrome" && mvn test -Dbrowser="firefox"
+
+# Cross-browser testing (headless)
+mvn test -Dbrowser="chrome" -Dheadless="true" && mvn test -Dbrowser="firefox" -Dheadless="true"
+
+# Performance testing with extended timeouts
+mvn test -Dbrowser="chrome" -Dmaven.test.timeout=600000
+
+# CI/CD Pipeline testing (headless + specific environment)
+mvn clean test -Dbrowser="chrome" -Denvironment="qa" -Dheadless="true"
+
+===============================================================================
+🔍 LOG & OUTPUT LOCATIONS
+===============================================================================
+
+📄 Test Results:
+   - target/surefire-reports/          → TestNG XML reports
+   - target/surefire-reports/index.html → HTML test report
+
+📊 Build Logs:
+   - Console output during mvn test
+   - target/maven-test.log (if configured)
+
+===============================================================================
+⚡ PRODUCTIVITY TIPS
+===============================================================================
+
+✅ Set up IDE shortcuts:
+   - Chrome Tests: mvn test -Dbrowser="chrome"
+   - Firefox Tests: mvn test -Dbrowser="firefox"
+   - Clean Build: mvn clean compile
+
+✅ Create aliases in your terminal:
+   alias chrometest="mvn test -Dbrowser='chrome'"
+   alias firefoxtest="mvn test -Dbrowser='firefox'"
+   alias cleanbuild="mvn clean compile"
+   alias headlesstest="mvn test -Dbrowser='chrome' -Dheadless='true'"
+   alias visibletest="mvn test -Dbrowser='chrome' -Dheadless='false'"
+   alias citest="mvn clean test -Dbrowser='chrome' -Dheadless='true' -Denvironment='qa'"
+
+✅ Use TestNG groups for test organization:
+   @Test(groups = {"smoke", "regression"})
+
+===============================================================================
+🎯 SUCCESS CRITERIA
+===============================================================================
+
+✅ Tests run: X, Failures: 0, Errors: 0, Skipped: 0
+✅ BUILD SUCCESS
+✅ Browser launches automatically
+✅ Timeout configurations loaded
+✅ Page Object Model working correctly
+
+===============================================================================
+📞 SUPPORT & MAINTENANCE
+===============================================================================
+
+🔧 Update Dependencies:
+   - Check for Selenium updates in pom.xml
+   - Update WebDriverManager version
+   - Verify browser driver compatibility
+
+🗂️ Add New Tests:
+   1. Create page object in src/test/java/com/automation/pages/
+   2. Add test class in src/test/java/com/automation/tests/
+   3. Update testng.xml if needed
+   4. Run: mvn test -Dtest=NewTestClass
+
+===============================================================================
+Created: November 25, 2025
+Version: 1.0
+Framework: Selenium WebDriver 4.16.1 + TestNG + Maven
+===============================================================================

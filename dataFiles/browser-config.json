@@ -1,0 +1,52 @@
+{
+    "chrome": {
+        "options": {
+            "arguments": [
+                "--start-maximized",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--disable-dev-shm-usage"
+            ],
+            "browser": "chrome",
+            "headless": false,
+            "explicitWait": 30,
+            "implicitWait": 10,
+            "pageLoadTimeout": 50,
+            "scriptTimeout": 30,
+            "testMethodTimeout": 300000,
+            "testSuiteTimeout": 1800000,
+            "dataProviderTimeout": 120000,
+            "apiConnectionTimeout": 10000,
+            "preferences": {
+                "download.default_directory": "downloads",
+                "profile.default_content_settings.popups": 0
+            }
+        }
+    },
+    "firefox": {
+        "options": {
+            "arguments": [
+                "--start-maximized",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--disable-dev-shm-usage"
+            ],
+            "browser": "firefox",
+            "headless": false,
+            "timeout": 10,
+            "explicitWait": 30,
+            "implicitWait": 10,
+            "pageLoadTimeout": 50,
+            "scriptTimeout": 30,
+            "testMethodTimeout": 300000,
+            "testSuiteTimeout": 1800000,
+            "dataProviderTimeout": 120000,
+            "apiConnectionTimeout": 10000,
+            "preferences": {
+                "browser.download.folderList": 2,
+                "browser.download.dir": "downloads",
+                "browser.helperApps.neverAsk.saveToDisk": "application/pdf,application/x-pdf"
+            }
+        }
+    }
+}

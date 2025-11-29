@@ -1,0 +1,9 @@
+com\automation\pages\FloatingMenuPage.class
+com\automation\tests\LoginPageTest.class
+com\automation\pages\LoginPage.class
+com\automation\base\BasePage.class
+com\automation\utils\ScreenshotUtils.class
+com\automation\listeners\ScreenshotTestListener.class
+com\automation\base\BaseTest.class
+com\automation\tests\FloatingMenuTest.class
+com\automation\tests\FailureScreenshotDemoTest.class
